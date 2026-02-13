@@ -1,0 +1,441 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --hk-pink: #ff69b4;
+    --hk-red: #e63946;
+    --hk-cream: #fff5f8;
+    --snoopy-black: #1a1a1a;
+    --snoopy-yellow: #ffd93d;
+    --white: #ffffff;
+    --shadow-soft: 0 4px 24px rgba(230, 57, 70, 0.12);
+    --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    background: linear-gradient(160deg, #fff8fa 0%, #ffe8f0 30%, #fff0f5 70%, #fffafc 100%);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Patrón sutil de fondo */
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(255, 217, 61, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Decoraciones flotantes */
+.floating-deco {
+    position: fixed;
+    font-size: 1.8rem;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+    -webkit-font-smoothing: antialiased;
+}
+
+.floating-deco::before {
+    content: attr(data-emoji);
+    display: inline-block;
+    min-width: 1em;
+    min-height: 1em;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.floating-deco:nth-child(2) { top: 12%; left: 6%; animation-delay: 0s; }
+.floating-deco:nth-child(3) { top: 25%; right: 6%; animation-delay: 1.2s; }
+.floating-deco:nth-child(4) { bottom: 35%; left: 8%; animation-delay: 2.4s; }
+.floating-deco:nth-child(5) { bottom: 18%; right: 5%; animation-delay: 0.8s; }
+.floating-deco:nth-child(6) { top: 55%; left: 4%; animation-delay: 1.5s; }
+.floating-deco:nth-child(7) { top: 70%; right: 4%; animation-delay: 2s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 28px 20px 50px;
+    padding-bottom: calc(50px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 20px 0 28px;
+}
+
+.header-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hk-red);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-soft);
+}
+
+.header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 10vw, 3rem);
+    font-weight: 400;
+    color: var(--snoopy-black);
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+}
+
+.header-subtitle {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--hk-red);
+    opacity: 0.95;
+}
+
+.header-hearts {
+    margin-top: 12px;
+    font-size: 1.4rem;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    letter-spacing: 8px;
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+}
+
+.header-hearts span {
+    display: inline-block;
+    min-width: 1.2em;
+    min-height: 1.2em;
+    vertical-align: middle;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.header-hearts span:nth-child(2) { animation-delay: 0.5s; }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+/* Mensaje */
+.message-section {
+    margin-bottom: 32px;
+}
+
+.message-card {
+    position: relative;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255, 182, 193, 0.5);
+    overflow: hidden;
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--hk-pink), var(--snoopy-yellow));
+}
+
+.card-ribbon {
+    position: absolute;
+    top: 16px;
+    font-size: 1.4rem;
+    opacity: 0.6;
+}
+
+.card-ribbon.left { left: 18px; }
+.card-ribbon.right { right: 18px; }
+
+.message-text {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #3d3d3d;
+    text-align: center;
+}
+
+.message-text strong {
+    color: var(--hk-red);
+    font-weight: 700;
+}
+
+.message-footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 14px;
+}
+
+/* Galería */
+.gallery-section {
+    margin-bottom: 40px;
+}
+
+.gallery-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--snoopy-black);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Estilo polaroid */
+.gallery-item {
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery-item.polaroid {
+    animation: slideUp 0.6s ease-out backwards;
+}
+
+.gallery-item.polaroid[data-delay="0"] { animation-delay: 0.1s; }
+.gallery-item.polaroid[data-delay="1"] { animation-delay: 0.2s; }
+.gallery-item.polaroid[data-delay="2"] { animation-delay: 0.3s; }
+.gallery-item.polaroid[data-delay="3"] { animation-delay: 0.4s; }
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.polaroid-inner {
+    background: var(--white);
+    padding: 10px 10px 36px;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:nth-child(even) .polaroid-inner {
+    transform: rotate(1deg);
+}
+
+.gallery-item:active .polaroid-inner,
+.gallery-item:hover .polaroid-inner {
+    transform: rotate(0) scale(1.02);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.polaroid-inner img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+}
+
+.polaroid-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--snoopy-black);
+    text-align: center;
+    margin-top: 8px;
+    font-family: 'DM Serif Display', serif;
+}
+
+
+.item-emoji {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    font-size: 1.2rem;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.footer-signature {
+    font-size: 1.15rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--hk-pink), var(--hk-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-date {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 6px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.modal-close {
+    position: absolute;
+    top: max(20px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 300;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 101;
+    transition: background 0.2s, transform 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.modal-close:active {
+    transform: scale(0.95);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 101;
+    max-width: 100%;
+    max-height: 85vh;
+    animation: modalIn 0.35s ease-out;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .main {
+        padding: 20px 16px 40px;
+    }
+
+    .gallery {
+        gap: 16px;
+    }
+
+    .polaroid-inner {
+        padding: 8px 8px 32px;
+    }
+}
+
+@media (hover: hover) {
+    .gallery-item:hover .polaroid-inner {
+        transform: rotate(0) scale(1.03);
+    }
+}
+
+/* Optimización emojis para iPhone / iOS */
+@supports (-webkit-touch-callout: none) {
+    body {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    .floating-deco {
+        font-size: 2rem;
+    }
+
+    .floating-deco::before {
+        min-width: 1.25em;
+        min-height: 1.25em;
+    }
+
+    .header-hearts {
+        font-size: 1.6rem;
+    }
+
+    .header-hearts span {
+        min-width: 1.3em;
+        min-height: 1.3em;
+    }
+
+    .polaroid-label {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .item-emoji {
+        font-size: 1.4rem;
+    }
+}
